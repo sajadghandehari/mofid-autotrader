@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>600</width>
-    <height>306</height>
+    <height>380</height>
    </rect>
   </property>
   <property name="font">
@@ -106,6 +106,158 @@ border-radius:5px;
      <string/>
     </property>
    </widget>
+   <widget class="QLineEdit" name="stock_price">
+    <property name="geometry">
+     <rect>
+      <x>159</x>
+      <y>170</y>
+      <width>111</width>
+      <height>25</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>B Nazanin</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(58, 136, 145);
+color: rgb(255, 255, 255);
+border-radius:5px;
+
+
+
+</string>
+    </property>
+    <property name="echoMode">
+     <enum>QLineEdit::Normal</enum>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="placeholderText">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_8">
+    <property name="geometry">
+     <rect>
+      <x>275</x>
+      <y>170</y>
+      <width>156</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>B Nazanin</family>
+      <pointsize>12</pointsize>
+      <italic>false</italic>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="autoFillBackground">
+     <bool>false</bool>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel {
+    color: rgb(14, 94, 111);
+    text-align: center;
+}
+ </string>
+    </property>
+    <property name="text">
+     <string>قیمت (ریال) :</string>
+    </property>
+   </widget>
+   <widget class="QSpinBox" name="max_accepted">
+    <property name="geometry">
+     <rect>
+      <x>159</x>
+      <y>250</y>
+      <width>111</width>
+      <height>25</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(58, 136, 145);
+color: rgb(255, 255, 255);
+border-radius:4px;</string>
+    </property>
+    <property name="toolTip">
+     <string>Each accepted order is a separate purchase. Sending stops after this many.</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="minimum">
+     <number>1</number>
+    </property>
+    <property name="maximum">
+     <number>100</number>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_9">
+    <property name="geometry">
+     <rect>
+      <x>275</x>
+      <y>250</y>
+      <width>156</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>B Nazanin</family>
+      <pointsize>12</pointsize>
+      <italic>false</italic>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="autoFillBackground">
+     <bool>false</bool>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel {
+    color: rgb(14, 94, 111);
+    text-align: center;
+}
+ </string>
+    </property>
+    <property name="text">
+     <string>حداکثر سفارش پذیرفته‌شده :</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="StopButton">
+    <property name="geometry">
+     <rect>
+      <x>150</x>
+      <y>300</y>
+      <width>141</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>B Nazanin</family>
+      <pointsize>10</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(178, 58, 58);
+color: rgb(255, 255, 255);
+border-radius:6px;
+
+
+
+</string>
+    </property>
+    <property name="text">
+     <string>توقف</string>
+    </property>
+   </widget>
    <widget class="QLabel" name="label_4">
     <property name="geometry">
      <rect>
@@ -139,8 +291,8 @@ border-radius:5px;
    <widget class="QPushButton" name="StartButton">
     <property name="geometry">
      <rect>
-      <x>240</x>
-      <y>230</y>
+      <x>310</x>
+      <y>300</y>
       <width>141</width>
       <height>28</height>
      </rect>
@@ -246,9 +398,9 @@ border-radius:6px;
    <widget class="QLabel" name="label_7">
     <property name="geometry">
      <rect>
-      <x>280</x>
-      <y>170</y>
-      <width>151</width>
+      <x>250</x>
+      <y>210</y>
+      <width>181</width>
       <height>21</height>
      </rect>
     </property>
@@ -271,14 +423,14 @@ border-radius:6px;
  </string>
     </property>
     <property name="text">
-     <string>زمان شروع سرخطی : </string>
+     <string>زمان شروع (تهران) : </string>
     </property>
    </widget>
    <widget class="QTimeEdit" name="timeEdit">
     <property name="geometry">
      <rect>
       <x>159</x>
-      <y>170</y>
+      <y>211</y>
       <width>111</width>
       <height>22</height>
      </rect>
@@ -289,7 +441,7 @@ border-radius:6px;
      </font>
     </property>
     <property name="layoutDirection">
-     <enum>Qt::RightToLeft</enum>
+     <enum>Qt::LeftToRight</enum>
     </property>
     <property name="styleSheet">
      <string notr="true">background-color: rgb(58, 136, 145);
@@ -302,7 +454,7 @@ border-radius:4px;
      <set>Qt::AlignCenter</set>
     </property>
     <property name="displayFormat">
-     <string>ss:mm:HH</string>
+     <string>HH:mm:ss</string>
     </property>
     <property name="calendarPopup">
      <bool>false</bool>
@@ -331,7 +483,11 @@ border-radius:4px;
     </rect>
    </property>
   </widget>
-  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QStatusBar" name="statusbar">
+   <property name="styleSheet">
+    <string notr="true">color: rgb(21, 76, 121);</string>
+   </property>
+  </widget>
  </widget>
  <resources/>
  <connections/>
