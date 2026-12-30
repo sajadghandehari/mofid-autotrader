@@ -21,9 +21,9 @@
 
 <p align="center">
   <a >
-    <img src="https://img.shields.io/badge/selenium-4.18-1D5B79?style=flat&logo=adsf&logoColor=1D5B79&labelColor=blue&color=EF6262">
+    <img src="https://img.shields.io/badge/selenium-4.11%2B-1D5B79?style=flat&logo=adsf&logoColor=1D5B79&labelColor=blue&color=EF6262">
   </a>
-  <a ><img src="https://img.shields.io/badge/Python-3.8-1D5?style=flat&logo=sa&logoColor=1D5B79&labelColor=176B87&color=637E76"></a>
+  <a ><img src="https://img.shields.io/badge/Python-3.10%2B-1D5?style=flat&logo=sa&logoColor=1D5B79&labelColor=176B87&color=637E76"></a>
   <a >
       <img src="https://img.shields.io/badge/Pyqt-5-1D5?style=flat&logo=sa&logoColor=1D5B79&labelColor=219C90&color=EE9322">
   </a>
@@ -51,14 +51,52 @@
 - از زمان شروع، به محض رسیدن پاسخ هر سفارش، سفارش بعدی ارسال می‌شود (با فاصله حداقل ۲۰۰ میلی‌ثانیه) تا سفارش انجام شود، تعداد سفارش‌های پذیرفته‌شده به حداکثر تعیین‌شده برسد، دکمه توقف را بزنید یا کروم را ببندید.
 - **هشدار:** هر سفارش پذیرفته‌شده یک خرید جداگانه است و ممکن است پیش از توقف، یک یا چند سفارش بیشتر از حداکثر تعیین‌شده پذیرفته شود.
 
-# اجرا از سورس (ویندوز و مک) :
+# نصب و راه‌اندازی :
+
+### پیش‌نیازها
+- [Python](https://www.python.org/downloads/) نسخه ۳.۱۰ یا بالاتر
+- [Google Chrome](https://www.google.com/chrome/)
+- [Git](https://git-scm.com/downloads)
+
+نیازی به دانلود chromedriver نیست؛ در اولین اجرا نسخه مناسب کروم شما به‌صورت خودکار دانلود می‌شود. برای همین، اولین اجرا به اینترنت نیاز دارد و بهتر است پیش از ساعت بازار انجام شود.
+
+### ۱. دریافت پروژه
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python manage.py
+git clone https://github.com/mosamadi/mofid-autotrader.git
+cd mofid-autotrader
 ```
 
+### ۲. نصب
+مک و لینوکس:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+ویندوز (Command Prompt):
+```bat
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### ۳. اجرا
+```bash
+python manage.py
+```
+در دفعات بعد کافی است وارد پوشه پروژه شوید، محیط مجازی را فعال کنید (خط `activate`) و همین دستور را اجرا کنید.
+
+### رفع اشکال
+- **بسته شدن ناگهانی برنامه در مک (segmentation fault):** نسخه PyQt5 نصب‌شده سازگار نیست. دستور `pip install -r requirements.txt` را دوباره اجرا کنید و PyQt5 را جداگانه نصب نکنید.
+- **باز نشدن کروم:** کروم را به‌روزرسانی کنید و مطمئن شوید دانلود chromedriver در شبکه شما مسدود نیست.
+- **پیام `B Nazanin` در ترمینال:** بی‌خطر است؛ این فونت روی سیستم شما نصب نیست.
+
+# نحوه استفاده :
+1. نام کاربری و رمز عبور مفید را وارد کنید.
+2. نام سهم، تعداد، قیمت (ریال)، زمان شروع (به وقت تهران) و حداکثر سفارش پذیرفته‌شده را وارد کنید.
+3. دکمه **سرخطی** را بزنید. کروم باز و سفارش آماده می‌شود. اگر سایت کپچا یا کد پیامکی خواست، آن را تا ۲ دقیقه در کروم وارد کنید.
+4. ارسال در زمان تعیین‌شده شروع می‌شود. برای پایان دادن، دکمه **توقف** را بزنید.
 
 # فیلمی کوتاه از نحوه کار با نرم افزار
 
