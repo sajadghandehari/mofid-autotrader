@@ -3,11 +3,12 @@
 The loop runs in the page, so it never waits for Selenium. EasyTrader drops a
 click while the previous order is unanswered, yet still adds a dead entry to the
 order list for it. So the loop checks every few milliseconds and clicks as soon
-as the previous reply has arrived, which is the fastest the page can send.
-EasyTrader accepts at most 1000 orders per hour.
+as the previous reply has arrived, but never sooner than EasyTrader's own minimum
+gap between orders. EasyTrader accepts at most 1000 orders per hour.
 """
 
 INTERVAL_MS = 5           # how often to check whether the next order can be sent
+MIN_GAP_MS = 205          # EasyTrader's minimum is 200; the rest is a margin for timer jitter
 BURST_SENDS = 800         # sends at full speed, then slow down ...
 SLOW_INTERVAL_MS = 20000  # ... to stay below 1000 orders in any hour
 HEARTBEAT_MS = 5000      # stop by itself if this app dies or hangs
@@ -86,7 +87,7 @@ const send = () => {
     badSince = 0;
     if (!s.clicks) s.firstClick = Date.now();
     s.clicks++;
-    if (s.clicks >= cfg.burst) nextAt = Date.now() + cfg.slowInterval;
+    nextAt = Date.now() + (s.clicks < cfg.burst ? cfg.minGap : cfg.slowInterval);
     net.clickedAt = Date.now();
     button.click();
   } else {
@@ -119,7 +120,7 @@ def start(driver, symbol, quantity, price, start_at_ms, max_accepted):
     driver.execute_script(START_JS, {
         'symbol': symbol, 'quantity': str(quantity), 'price': str(price),
         'startAt': start_at_ms, 'maxAccepted': max_accepted,
-        'interval': INTERVAL_MS, 'burst': BURST_SENDS,
+        'interval': INTERVAL_MS, 'minGap': MIN_GAP_MS, 'burst': BURST_SENDS,
         'slowInterval': SLOW_INTERVAL_MS, 'heartbeat': HEARTBEAT_MS,
     })
 
