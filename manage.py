@@ -228,7 +228,7 @@ class Trader(QThread):
             state = sender.status(driver)
             if state is None:
                 raise OrderError('the page was reloaded, sending has stopped')
-            counts = (f"clicks {state['clicks']}, rejected {state['rejected']}, "
+            counts = (f"sent {state['clicks']}, rejected {state['rejected']}, "
                       f"accepted {state['accepted']}, filled {state['filled']}")
             if not state['running']:
                 reasons = {'user': 'Stopped by user', 'filled': 'Order filled',

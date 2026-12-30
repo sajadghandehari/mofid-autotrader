@@ -1,13 +1,15 @@
 """Repeats the click on EasyTrader's buy button from inside the page.
 
-The loop runs in the page, so clicks do not wait for Selenium or for replies to
-earlier orders. EasyTrader itself allows one send per 200 ms, drops a send while
-the previous one is unanswered, and accepts at most 1000 orders per hour.
+The loop runs in the page, so it never waits for Selenium. EasyTrader drops a
+click while the previous order is unanswered, yet still adds a dead entry to the
+order list for it. So the loop checks every few milliseconds and clicks as soon
+as the previous reply has arrived, which is the fastest the page can send.
+EasyTrader accepts at most 1000 orders per hour.
 """
 
-INTERVAL_MS = 200        # EasyTrader's own minimum gap between orders
-BURST_SENDS = 500        # sends at full speed, then slow down ...
-SLOW_INTERVAL_MS = 8000  # ... to stay below 1000 orders in any hour
+INTERVAL_MS = 5           # how often to check whether the next order can be sent
+BURST_SENDS = 800         # sends at full speed, then slow down ...
+SLOW_INTERVAL_MS = 20000  # ... to stay below 1000 orders in any hour
 HEARTBEAT_MS = 5000      # stop by itself if this app dies or hangs
 
 START_JS = r"""
@@ -22,7 +24,29 @@ const s = window.__sender = {
   running: true, started: false, reason: '', clicks: 0, skipped: 0,
   rejected: 0, accepted: 0, filled: 0, error: '', beat: Date.now(), firstClick: 0
 };
-let timer = 0, poll = 0, badSince = 0;
+let timer = 0, poll = 0, badSince = 0, nextAt = 0;
+
+// Watch (never change) the page's own order requests to know when a reply arrives
+const net = window.__orderNet = window.__orderNet || {open: 0};
+if (!net.hooked) {
+  net.hooked = true;
+  const proto = XMLHttpRequest.prototype, open = proto.open, submit = proto.send;
+  proto.open = function (method, url) {
+    this.__isOrder = /^post$/i.test(method) && /\/v2\/order$/.test(String(url).split('?')[0]);
+    return open.apply(this, arguments);
+  };
+  proto.send = function () {
+    if (this.__isOrder) {
+      net.open++;
+      net.clickedAt = 0;
+      this.addEventListener('loadend', () => { net.open--; }, {once: true});
+    }
+    return submit.apply(this, arguments);
+  };
+}
+net.clickedAt = 0;
+// A click that led to no request within a second was refused by the page itself
+const waiting = () => net.open > 0 || (net.clickedAt && Date.now() - net.clickedAt < 1000);
 s.stop = reason => {
   if (!s.running) return;
   s.running = false; s.reason = reason;
@@ -46,6 +70,10 @@ const review = () => {
 const send = () => {
   if (!s.running) return;
   s.started = true;
+  if (waiting() || Date.now() < nextAt) {
+    timer = setTimeout(send, cfg.interval);
+    return;
+  }
   review();
   if (!s.running) return;
   const box = visible('[data-cy="oms-order-form-submit-button-buy"]');
@@ -58,6 +86,8 @@ const send = () => {
     badSince = 0;
     if (!s.clicks) s.firstClick = Date.now();
     s.clicks++;
+    if (s.clicks >= cfg.burst) nextAt = Date.now() + cfg.slowInterval;
+    net.clickedAt = Date.now();
     button.click();
   } else {
     // Never send a form that differs from what the user asked for
@@ -65,7 +95,7 @@ const send = () => {
     badSince = badSince || Date.now();
     if (Date.now() - badSince > 3000) return s.stop('form-changed');
   }
-  timer = setTimeout(send, s.clicks < cfg.burst ? cfg.interval : cfg.slowInterval);
+  timer = setTimeout(send, cfg.interval);
 };
 poll = setInterval(() => {
   if (Date.now() - s.beat > cfg.heartbeat) return s.stop('app-lost');
